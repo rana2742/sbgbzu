@@ -140,7 +140,9 @@ try {
     // Verified attendee email and ID records for event administration.
     $db->exec("CREATE TABLE IF NOT EXISTS `attendee_eligibility` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
+        `name` VARCHAR(255) NOT NULL DEFAULT '',
         `email` VARCHAR(254) NOT NULL,
+        `attendee_id` VARCHAR(100) DEFAULT NULL,
         `status` ENUM('verified', 'unverified') NOT NULL DEFAULT 'unverified',
         `verified_at` TIMESTAMP NULL DEFAULT NULL,
         `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -148,6 +150,16 @@ try {
         UNIQUE KEY `uq_attendee_eligibility_email` (`email`),
         KEY `idx_attendee_eligibility_status` (`status`)
     ) ENGINE=InnoDB;");
+
+    // Ensure attendee eligibility stores participant name and attendee ID.
+    $attendeeColumns = $db->query("SHOW COLUMNS FROM `attendee_eligibility`")->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('name', $attendeeColumns, true)) {
+        $db->exec("ALTER TABLE `attendee_eligibility` ADD COLUMN `name` VARCHAR(255) NOT NULL DEFAULT '' AFTER `id`");
+    }
+    if (!in_array('attendee_id', $attendeeColumns, true)) {
+        $db->exec("ALTER TABLE `attendee_eligibility` ADD COLUMN `attendee_id` VARCHAR(100) DEFAULT NULL AFTER `email`");
+    }
+    $db->exec("ALTER TABLE `attendee_eligibility` ADD UNIQUE KEY `uq_attendee_eligibility_attendee_id` (`attendee_id`)");
 
     // Dynamic column migrations for existing databases
     try {
