@@ -159,7 +159,10 @@ try {
     if (!in_array('attendee_id', $attendeeColumns, true)) {
         $db->exec("ALTER TABLE `attendee_eligibility` ADD COLUMN `attendee_id` VARCHAR(100) DEFAULT NULL AFTER `email`");
     }
-    $db->exec("ALTER TABLE `attendee_eligibility` ADD UNIQUE KEY `uq_attendee_eligibility_attendee_id` (`attendee_id`)");
+    $attendeeIndexes = $db->query("SHOW INDEX FROM `attendee_eligibility`")->fetchAll(PDO::FETCH_COLUMN, 2);
+    if (!in_array("uq_attendee_eligibility_attendee_id", $attendeeIndexes, true)) {
+        $db->exec("ALTER TABLE `attendee_eligibility` ADD UNIQUE KEY `uq_attendee_eligibility_attendee_id` (`attendee_id`)");
+    }
 
     // Dynamic column migrations for existing databases
     try {
