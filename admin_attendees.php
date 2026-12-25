@@ -10,7 +10,65 @@ if (empty($_SESSION['attendee_csrf'])) {
 $success = '';
 $error = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$importNotice = ''; $importError = '';
+$importRows = $_SESSION['community_day_import_preview'] ?? [];
+$importStats = $_SESSION['community_day_import_stats'] ?? [];
+$importActions = ['import_preview','import_save','import_clear'];
+if ($_SERVER['REQUEST_METHOD']==='POST' && in_array($_POST['action'] ?? '',$importActions,true)) {
+ if (!is_string($_POST['csrf_token'] ?? null) || !hash_equals($_SESSION['attendee_csrf'],$_POST['csrf_token'])) $importError='Session expired. Refresh the page and try again.';
+ else {
+  $act=$_POST['action'];
+  if ($act==='import_clear') { unset($_SESSION['community_day_import_preview'],$_SESSION['community_day_import_stats']); $importRows=[];$importStats=[];$importNotice='Preview cleared.'; }
+  elseif ($act==='import_preview') {
+   unset($_SESSION['community_day_import_preview'],$_SESSION['community_day_import_stats']);$importRows=[];$importStats=[];
+   $f=$_FILES['participants_csv'] ?? null;
+   if (!$f || ($f['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) $importError='Choose the participant CSV file.';
+   elseif ((int)$f['size']>2097152 || strtolower(pathinfo((string)$f['name'],PATHINFO_EXTENSION))!=='csv') $importError='Upload a CSV file no larger than 2 MB.';
+   else {
+    $fh=fopen($f['tmp_name'],'r');$h=$fh?fgetcsv($fh):false;
+    if (is_array($h)&&isset($h[0])) $h[0]=preg_replace('/^\xEF\xBB\xBF/','',(string)$h[0]);
+    $h=is_array($h)?array_map(fn($v)=>strtolower(trim((string)$v)),$h):[];
+    $ec=array_search('email',$h,true);$ic=array_search('attendee_id',$h,true);
+    if (!$fh||$ec===false||$ic===false) $importError='CSV needs attendee_id and email columns.';
+    else {
+     $emails=[];$ids=[];$el=$db->prepare("SELECT id,attendee_id,status FROM attendee_eligibility WHERE LOWER(email)=? LIMIT 1");$il=$db->prepare("SELECT email FROM attendee_eligibility WHERE attendee_id=? LIMIT 1");$line=1;
+     while (($d=fgetcsv($fh))!==false) {
+      $line++;$email=strtolower(trim((string)($d[$ec]??'')));$aid=trim((string)($d[$ic]??''));if($email===''&&$aid==='')continue;
+      $x=['line'=>$line,'email'=>$email,'attendee_id'=>$aid,'status'=>'new','detail'=>'New verified participant'];
+      if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254){$x['status']='invalid';$x['detail']='Invalid email';}
+      elseif($aid===''||strlen($aid)>100){$x['status']='invalid';$x['detail']='Invalid attendee ID';}
+      elseif(isset($emails[$email])||isset($ids[$aid])){$x['status']='duplicate';$x['detail']='Duplicate email or ID in CSV';}
+      else {
+       $emails[$email]=true;$ids[$aid]=true;$el->execute([$email]);$old=$el->fetch(PDO::FETCH_ASSOC);$il->execute([$aid]);$owner=$il->fetchColumn();
+       if($owner!==false&&(!$old||strtolower((string)$owner)!==$email)){$x['status']='conflict';$x['detail']='ID assigned to another email';}
+       elseif($old&&(string)($old['attendee_id']??'')===$aid&&$old['status']==='verified'){$x['status']='already_matched';$x['detail']='Already present and verified';}
+       elseif($old){$x['status']='update';$x['detail']='Existing record will be marked verified';}
+      }
+      $importRows[]=$x;if(count($importRows)>1000){$importError='Maximum 1,000 rows per import.';$importRows=[];break;}
+     }
+     fclose($fh);
+     if($importError===''&&!$importRows)$importError='No participant records found.';
+     if($importError===''&&$importRows){
+      $importStats=['total'=>count($importRows),'new'=>0,'update'=>0,'already_matched'=>0,'conflict'=>0,'invalid'=>0];
+      foreach($importRows as $x){if(isset($importStats[$x['status']]))$importStats[$x['status']]++;elseif(in_array($x['status'],['invalid','duplicate'],true))$importStats['invalid']++;}
+      $_SESSION['community_day_import_preview']=$importRows;$_SESSION['community_day_import_stats']=$importStats;$importNotice='Preview ready. Review before saving.';
+     }
+    }
+   }
+  } elseif($act==='import_save') {
+   $importRows=$_SESSION['community_day_import_preview']??[];$blocked=array_filter($importRows,fn($x)=>in_array($x['status'],['conflict','invalid','duplicate'],true));
+   if(!$importRows||$blocked)$importError='Import stopped. Resolve all conflicts and invalid rows first.';
+   else try {
+    $db->beginTransaction();$il=$db->prepare("SELECT email FROM attendee_eligibility WHERE attendee_id=? LIMIT 1");
+    $up=$db->prepare("INSERT INTO attendee_eligibility(email,attendee_id,status,verified_at) VALUES(?,?,'verified',NOW()) ON DUPLICATE KEY UPDATE attendee_id=VALUES(attendee_id),status='verified',verified_at=NOW()");
+    foreach($importRows as $x){$il->execute([$x['attendee_id']]);$owner=$il->fetchColumn();if($owner!==false&&strtolower((string)$owner)!==$x['email'])throw new RuntimeException('An attendee ID is now assigned to another email. Nothing was saved.');$up->execute([$x['email'],$x['attendee_id']]);}
+    $n=count($importRows);$db->commit();unset($_SESSION['community_day_import_preview'],$_SESSION['community_day_import_stats']);$importRows=[];$importStats=[];$importNotice="$n participant records imported or updated and marked verified.";
+   } catch(Throwable $e){if($db->inTransaction())$db->rollBack();error_log('Community Day import: '.$e->getMessage());$importError=$e instanceof RuntimeException?$e->getMessage():'Import failed. No records were saved.';}
+  }
+ }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array($_POST['action'] ?? '', $importActions, true)) {
     $token = $_POST['csrf_token'] ?? '';
     if (!is_string($token) || !hash_equals($_SESSION['attendee_csrf'], $token)) {
         $error = 'Your session expired. Refresh the page and try again.';
@@ -132,6 +190,23 @@ require_once __DIR__ . '/includes/header.php';
         <div class="rounded-xl border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-300 p-4 mb-6 text-sm font-bold"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
     <?php endif; ?>
 
+
+    <?php if ($importNotice): ?><div class="rounded-xl bg-emerald-500/10 p-4 mb-6 text-sm font-bold"><?= htmlspecialchars($importNotice, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
+    <?php if ($importError): ?><div class="rounded-xl bg-red-500/10 p-4 mb-6 text-sm font-bold"><?= htmlspecialchars($importError, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
+    <section class="rounded-3xl border border-blue-500/30 bg-blue-500/5 p-6 mb-8">
+      <h2 class="text-lg font-black mb-2">Import Community Day participants</h2>
+      <p class="text-sm opacity-70 mb-4">Admin-only. Upload CSV with attendee_id and email columns. Imported records are marked verified; this list is never displayed publicly.</p>
+      <form method="post" enctype="multipart/form-data" class="flex flex-col sm:flex-row gap-3 items-end">
+       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['attendee_csrf'], ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="action" value="import_preview">
+       <label class="block text-xs font-bold flex-1 w-full">Participant CSV<input type="file" name="participants_csv" accept=".csv,text/csv" required class="mt-2 block w-full rounded-xl border p-3 text-sm"></label>
+       <button class="rounded-xl bg-blue-600 text-white font-bold px-6 py-3 text-sm">Preview import</button>
+      </form>
+      <?php if ($importStats): ?><div class="grid grid-cols-2 sm:grid-cols-6 gap-3 mt-5 text-sm"><?php foreach(['total'=>'Total','new'=>'New','update'=>'Updates','already_matched'=>'Already matched','conflict'=>'Conflicts','invalid'=>'Invalid'] as $k=>$v): ?><div class="rounded-xl border p-3"><p class="text-xs opacity-60"><?= $v ?></p><p class="text-xl font-black"><?= (int)($importStats[$k]??0) ?></p></div><?php endforeach; ?></div>
+       <div class="overflow-auto mt-4 max-h-72"><table class="w-full text-xs text-left"><thead><tr><th class="p-2">ID</th><th class="p-2">Email</th><th class="p-2">Result</th><th class="p-2">Details</th></tr></thead><tbody><?php foreach($importRows as $x): ?><tr class="border-t"><td class="p-2"><?= htmlspecialchars($x['attendee_id'],ENT_QUOTES,'UTF-8') ?></td><td class="p-2"><?= htmlspecialchars($x['email'],ENT_QUOTES,'UTF-8') ?></td><td class="p-2"><?= htmlspecialchars(strtoupper($x['status']),ENT_QUOTES,'UTF-8') ?></td><td class="p-2"><?= htmlspecialchars($x['detail'],ENT_QUOTES,'UTF-8') ?></td></tr><?php endforeach; ?></tbody></table></div>
+       <?php if(empty($importStats['conflict'])&&empty($importStats['invalid'])): ?><form method="post" class="mt-4" onsubmit="return confirm('Save these participants as verified?')"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['attendee_csrf'],ENT_QUOTES,'UTF-8') ?>"><input type="hidden" name="action" value="import_save"><button class="rounded-xl bg-emerald-600 text-white font-bold px-5 py-3 text-sm">Save participant records</button></form><?php endif; ?>
+       <form method="post" class="mt-2"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['attendee_csrf'],ENT_QUOTES,'UTF-8') ?>"><input type="hidden" name="action" value="import_clear"><button class="text-xs underline">Clear preview</button></form>
+      <?php endif; ?>
+    </section>
     <section class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] p-6 mb-8">
         <h2 class="text-lg font-black mb-3">Search by email or attendee ID</h2>
         <form method="get" class="flex flex-col gap-3 sm:flex-row">
