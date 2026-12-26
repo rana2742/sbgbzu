@@ -245,31 +245,25 @@ $stat_rows = [
                 <div class="grid grid-cols-2 gap-3 sm:gap-4">
                     <div class="rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] px-3 py-5 text-center">
                         <p class="font-space text-3xl font-black tabular-nums text-white sm:text-4xl">655</p>
-                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-cyan-100/80 sm:text-xs">Total Registrations</p>
+                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-cyan-100/80 sm:text-xs">Total Registered</p>
                     </div>
                     <div class="rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-3 py-5 text-center">
                         <p class="font-space text-3xl font-black tabular-nums text-white sm:text-4xl">557</p>
-                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-amber-100/80 sm:text-xs">Checked In</p>
+                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-amber-100/80 sm:text-xs">Total Participated</p>
                     </div>
-                </div>
-
-                <div class="mt-7 text-center">
-                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-violet-200">The people behind the numbers</p>
-                    <h3 class="mt-2 font-space text-xl font-black text-white sm:text-2xl">Community Day Participants</h3>
-                    <p class="mt-1 text-xs text-slate-400 sm:text-sm">Meet some of the people who joined our gathering.</p>
                 </div>
 
                 <?php if (!empty($communityDayParticipants)): ?>
                     <ul id="community-day-participant-list" class="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
                         <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
-                            <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-gradient-to-r from-violet-400/15 via-indigo-400/10 to-cyan-300/10 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/10 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/40 sm:px-5 sm:py-3 sm:text-sm">
+                            <li class="community-day-participant<?= $participantIndex >= 3 ? ' hidden community-day-extra' : '' ?> inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-gradient-to-r from-violet-400/15 via-indigo-400/10 to-cyan-300/10 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/10 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/40 sm:px-5 sm:py-3 sm:text-sm">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/20 bg-cyan-300/10 text-[11px] font-black text-cyan-100" aria-hidden="true">✦</span>
                                 <span class="break-words"><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
                             </li>
                         <?php endforeach; ?>
                     </ul>
-                    <?php if (count($communityDayParticipants) > 4): ?>
-                        <div class="mt-6 text-center">
+                    <?php if (count($communityDayParticipants) > 3): ?>
+                        <div class="mt-5 text-center">
                             <button type="button" id="community-day-show-more" aria-expanded="false" class="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-white shadow-lg transition hover:-translate-y-0.5 hover:from-violet-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-cyan-200">Show More <span aria-hidden="true">↓</span></button>
                         </div>
                     <?php endif; ?>
