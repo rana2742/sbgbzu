@@ -280,34 +280,34 @@ $stat_rows = [
             <h2 class="mt-2 text-2xl font-black text-white font-space sm:text-3xl">A Community That Showed Up!</h2>
             <p class="mt-2 text-sm text-slate-300">A snapshot of the event's reach and on-ground participation.</p>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-            <div class="rounded-3xl border border-purple-400/25 bg-white/[0.04] p-7 text-center shadow-xl shadow-purple-950/20 backdrop-blur">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        <div class="mx-auto max-w-4xl rounded-3xl border border-purple-400/25 bg-white/[0.04] p-5 shadow-xl shadow-purple-950/20 backdrop-blur sm:p-7">
+            <div class="grid grid-cols-2 gap-4 border-b border-purple-300/15 pb-6 text-center">
+                <div class="px-2">
+                    <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+                    </div>
+                    <p class="font-space text-3xl font-black text-white sm:text-4xl">655</p>
+                    <p class="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-purple-200 sm:text-xs">Total Registrations</p>
                 </div>
-                <p class="font-space text-4xl font-black text-white sm:text-5xl">655</p>
-                <p class="mt-2 text-xs font-black uppercase tracking-[0.18em] text-purple-200">Total Registrations</p>
-            </div>
-            <div class="rounded-3xl border border-amber-400/25 bg-white/[0.04] p-7 text-center shadow-xl shadow-amber-950/20 backdrop-blur">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                <div class="border-l border-purple-300/15 px-2">
+                    <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                    </div>
+                    <p class="font-space text-3xl font-black text-white sm:text-4xl">557</p>
+                    <p class="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-200 sm:text-xs">Attendees Checked In</p>
                 </div>
-                <p class="font-space text-4xl font-black text-white sm:text-5xl">557</p>
-                <p class="mt-2 text-xs font-black uppercase tracking-[0.18em] text-amber-200">Attendees Checked In</p>
             </div>
-        </div>
 
-        <div class="mx-auto mt-7 max-w-4xl rounded-3xl border border-purple-400/20 bg-white/[0.04] p-5 sm:p-7 shadow-xl shadow-purple-950/20 backdrop-blur">
-            <div class="mb-5 text-center">
+            <div class="pt-5 text-center">
                 <h3 class="font-space text-xl font-black text-white sm:text-2xl">Our Community Day Participants</h3>
                 <p class="mt-1 text-sm text-slate-300">Celebrating the people who made this community gathering special.</p>
             </div>
 
             <?php if (!empty($communityDayParticipants)): ?>
-                <ul id="community-day-participant-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <ul id="community-day-participant-list" class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                     <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
-                        <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> flex items-center gap-3 rounded-2xl border border-purple-300/15 bg-purple-500/[0.08] px-4 py-3 text-sm font-semibold text-white">
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-400/15 text-purple-200" aria-hidden="true">✓</span>
+                        <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-purple-500/[0.10] px-4 py-2.5 text-sm font-semibold text-purple-50 shadow-sm shadow-purple-950/20">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-400/20 text-xs text-purple-200" aria-hidden="true">✓</span>
                             <span><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
                         </li>
                     <?php endforeach; ?>
@@ -324,7 +324,7 @@ $stat_rows = [
                     </div>
                 <?php endif; ?>
             <?php else: ?>
-                <p class="text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
+                <p class="mt-5 text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
             <?php endif; ?>
         </div>
     </div>
