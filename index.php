@@ -285,7 +285,7 @@ $stat_rows = [
                 <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
                 </div>
-                <p class="font-space text-4xl font-black text-white sm:text-5xl">659</p>
+                <p class="font-space text-4xl font-black text-white sm:text-5xl">655</p>
                 <p class="mt-2 text-xs font-black uppercase tracking-[0.18em] text-purple-200">Total Registrations</p>
             </div>
             <div class="rounded-3xl border border-amber-400/25 bg-white/[0.04] p-7 text-center shadow-xl shadow-amber-950/20 backdrop-blur">
@@ -306,21 +306,21 @@ $stat_rows = [
             <?php if (!empty($communityDayParticipants)): ?>
                 <ul id="community-day-participant-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
-                        <li class="community-day-participant<?= $participantIndex >= 3 ? ' hidden community-day-extra' : '' ?> flex items-center gap-3 rounded-2xl border border-purple-300/15 bg-purple-500/[0.08] px-4 py-3 text-sm font-semibold text-white">
+                        <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> flex items-center gap-3 rounded-2xl border border-purple-300/15 bg-purple-500/[0.08] px-4 py-3 text-sm font-semibold text-white">
                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-400/15 text-purple-200" aria-hidden="true">✓</span>
                             <span><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
                         </li>
                     <?php endforeach; ?>
                 </ul>
 
-                <?php if (count($communityDayParticipants) > 3): ?>
+                <?php if (count($communityDayParticipants) > 4): ?>
                     <div class="mt-5 text-center">
                         <button
                             type="button"
                             id="community-day-show-more"
                             aria-expanded="false"
                             class="inline-flex items-center justify-center rounded-full border border-purple-300/30 bg-purple-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:ring-offset-2 focus:ring-offset-[#0c041c]"
-                        >Show More (<?= count($communityDayParticipants) - 3 ?>)</button>
+                        >Show More (<?= count($communityDayParticipants) - 4 ?>)</button>
                     </div>
                 <?php endif; ?>
             <?php else: ?>
