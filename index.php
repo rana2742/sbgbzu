@@ -272,60 +272,72 @@ $stat_rows = [
 <?php endif; ?>
 
 <!-- COMMUNITY DAY ATTENDANCE HIGHLIGHTS -->
-<section id="community-day-attendance" class="relative overflow-hidden bg-[#0c041c] px-4 py-12 sm:px-6 lg:px-10 border-b border-purple-500/20">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.12),transparent_70%)]"></div>
+<section id="community-day-attendance" class="relative isolate overflow-hidden border-y border-cyan-300/10 bg-[#080d20] px-4 py-14 sm:px-6 lg:px-10">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_20%,rgba(34,211,238,0.14),transparent_38%),radial-gradient(ellipse_at_85%_75%,rgba(139,92,246,0.18),transparent_42%)]"></div>
+    <div class="pointer-events-none absolute -left-20 top-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl"></div>
+
     <div class="relative z-10 mx-auto max-w-5xl">
-        <div class="mx-auto mb-7 max-w-2xl text-center">
-            <p class="text-xs font-black uppercase tracking-[0.24em] text-amber-400">AWS Student Community Day Multan 2026</p>
-            <h2 class="mt-2 text-2xl font-black text-white font-space sm:text-3xl">A Community That Showed Up!</h2>
-            <p class="mt-2 text-sm text-slate-300">A snapshot of the event's reach and on-ground participation.</p>
+        <div class="mx-auto mb-8 max-w-2xl text-center">
+            <span class="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.08] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]"></span>
+                AWS Student Community Day · Multan 2026
+            </span>
+            <h2 class="mt-4 font-space text-2xl font-black tracking-tight text-white sm:text-4xl">A Community That Showed Up!</h2>
+            <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-300">Big numbers. Brilliant people. One unforgettable community.</p>
         </div>
-        <div class="mx-auto max-w-4xl rounded-3xl border border-purple-400/25 bg-white/[0.04] p-5 shadow-xl shadow-purple-950/20 backdrop-blur sm:p-7">
-            <div class="grid grid-cols-2 gap-4 border-b border-purple-300/15 pb-6 text-center">
-                <div class="px-2">
-                    <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+
+        <div class="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#17213c]/95 via-[#111a32]/95 to-[#17132f]/95 p-5 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl sm:p-8">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                <div class="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] px-3 py-5 text-center sm:rounded-3xl sm:py-6">
+                    <div class="pointer-events-none absolute -right-5 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl"></div>
+                    <div class="relative mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200 sm:h-12 sm:w-12">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
                     </div>
-                    <p class="font-space text-3xl font-black text-white sm:text-4xl">655</p>
-                    <p class="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-purple-200 sm:text-xs">Total Registrations</p>
+                    <p class="relative font-space text-3xl font-black tabular-nums text-white sm:text-5xl">655</p>
+                    <p class="relative mt-2 text-[9px] font-black uppercase tracking-[0.15em] text-cyan-100/80 sm:text-xs sm:tracking-[0.18em]">Total Registrations</p>
                 </div>
-                <div class="border-l border-purple-300/15 px-2">
-                    <div class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                <div class="relative overflow-hidden rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-3 py-5 text-center sm:rounded-3xl sm:py-6">
+                    <div class="pointer-events-none absolute -right-5 -top-8 h-24 w-24 rounded-full bg-amber-300/10 blur-2xl"></div>
+                    <div class="relative mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-200/20 bg-amber-300/10 text-amber-200 sm:h-12 sm:w-12">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
                     </div>
-                    <p class="font-space text-3xl font-black text-white sm:text-4xl">557</p>
-                    <p class="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-200 sm:text-xs">Attendees Checked In</p>
+                    <p class="relative font-space text-3xl font-black tabular-nums text-white sm:text-5xl">557</p>
+                    <p class="relative mt-2 text-[9px] font-black uppercase tracking-[0.15em] text-amber-100/80 sm:text-xs sm:tracking-[0.18em]">Attendees Checked In</p>
                 </div>
             </div>
 
-            <div class="pt-5 text-center">
-                <h3 class="font-space text-xl font-black text-white sm:text-2xl">Our Community Day Participants</h3>
-                <p class="mt-1 text-sm text-slate-300">Celebrating the people who made this community gathering special.</p>
-            </div>
+            <div class="mt-7 border-t border-white/10 pt-6 sm:mt-8 sm:pt-7">
+                <div class="text-center">
+                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-violet-200">The people behind the numbers</p>
+                    <h3 class="mt-2 font-space text-xl font-black text-white sm:text-2xl">Our Community Day Participants</h3>
+                    <p class="mt-1 text-xs text-slate-400 sm:text-sm">A few of the amazing people who made it special.</p>
+                </div>
 
-            <?php if (!empty($communityDayParticipants)): ?>
-                <ul id="community-day-participant-list" class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-                    <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
-                        <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-purple-500/[0.10] px-4 py-2.5 text-sm font-semibold text-purple-50 shadow-sm shadow-purple-950/20">
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-400/20 text-xs text-purple-200" aria-hidden="true">✓</span>
-                            <span><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
+                <?php if (!empty($communityDayParticipants)): ?>
+                    <ul id="community-day-participant-list" class="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+                        <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
+                            <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-gradient-to-r from-violet-400/15 via-indigo-400/10 to-cyan-300/10 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/10 ring-1 ring-white/[0.04] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/40 hover:shadow-cyan-950/30 sm:px-5 sm:py-3 sm:text-sm">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/20 bg-cyan-300/10 text-[11px] font-black text-cyan-100" aria-hidden="true">✦</span>
+                                <span class="break-words"><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
 
-                <?php if (count($communityDayParticipants) > 4): ?>
-                    <div class="mt-5 text-center">
-                        <button
-                            type="button"
-                            id="community-day-show-more"
-                            aria-expanded="false"
-                            class="inline-flex items-center justify-center rounded-full border border-purple-300/30 bg-purple-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:ring-offset-2 focus:ring-offset-[#0c041c]"
-                        >Show More</button>
-                    </div>
+                    <?php if (count($communityDayParticipants) > 4): ?>
+                        <div class="mt-6 text-center">
+                            <button
+                                type="button"
+                                id="community-day-show-more"
+                                aria-expanded="false"
+                                class="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-violet-950/40 transition hover:-translate-y-0.5 hover:from-violet-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-[#111a32]"
+                            >Show More <span aria-hidden="true">↓</span></button>
+                        </div>
+                    <?php endif; ?>
+                <?php else: ?>
+                    <p class="mt-5 text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
                 <?php endif; ?>
-            <?php else: ?>
-                <p class="mt-5 text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
-            <?php endif; ?>
+            </div>
         </div>
     </div>
 </section>
@@ -344,7 +356,7 @@ $stat_rows = [
         extraParticipants.forEach(function (item) {
             item.classList.toggle('hidden', !expanded);
         });
-        button.textContent = expanded ? 'Show Less' : 'Show More';
+        button.innerHTML = expanded ? 'Show Less <span aria-hidden="true">↑</span>' : 'Show More <span aria-hidden="true">↓</span>';
         button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     });
 })();
