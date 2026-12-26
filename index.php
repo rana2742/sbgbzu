@@ -8,60 +8,15 @@ $signup_error = '';
 $signup_success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'event_signup') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $university = trim($_POST['university'] ?? '');
-    $eventName = trim($_POST['event_name'] ?? 'AWS Student Community Day Multan 2026');
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-
+    // Community Day registration is permanently closed; reject all new submissions.
+    http_response_code(403);
     $isAjax = (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') || isset($_POST['is_ajax']);
-
-    if (empty($name) || empty($email) || empty($university)) {
-        if ($isAjax) {
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false, 'error' => 'Please provide your Full Name, Email, and University.']);
-            exit;
-        }
-        $signup_error = 'Please fill out all required fields.';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        if ($isAjax) {
-            header('Content-Type: application/json');
-            echo json_encode(['success' => false, 'error' => 'Please provide a valid email address.']);
-            exit;
-        }
-        $signup_error = 'Please enter a valid email address.';
-    } else {
-        try {
-            $stmt = $db->prepare("INSERT INTO `event_signups` (`name`, `email`, `university`, `event_name`, `ip_address`) VALUES (?, ?, ?, ?, ?)");
-            $stmt->execute([$name, $email, $university, $eventName, $ip]);
-
-            // Query total registrations (base 600 + new website signups)
-            $dbSignups = (int)$db->query("SELECT COUNT(*) FROM `event_signups` WHERE `event_name` = 'AWS Student Community Day Multan 2026'")->fetchColumn();
-            $totalCount = 600 + $dbSignups;
-
-            $_SESSION['community_day_registered'] = true;
-            $_SESSION['community_day_name'] = $name;
-
-            if ($isAjax) {
-                header('Content-Type: application/json');
-                echo json_encode([
-                    'success' => true,
-                    'total_count' => $totalCount,
-                    'meetup_url' => 'https://meetu.ps/e/QljqK/1fyQWj/i',
-                    'message' => 'Registration successful! Your spot is reserved. Now you can click Join Us to complete your Meetup RSVP.'
-                ]);
-                exit;
-            }
-            $signup_success = 'Registration successful! Your spot is reserved.';
-        } catch (Exception $e) {
-            if ($isAjax) {
-                header('Content-Type: application/json');
-                echo json_encode(['success' => false, 'error' => 'Database error: ' . $e->getMessage()]);
-                exit;
-            }
-            $signup_error = 'Database error: ' . $e->getMessage();
-        }
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'error' => 'Community Day registration is closed. No further entries are being accepted.']);
+        exit;
     }
+    $signup_error = 'Community Day registration is closed. No further entries are being accepted.';
 }
 
 // Fetch current count for Community Day (Base: 600)
@@ -271,72 +226,95 @@ $stat_rows = [
 </div>
 <?php endif; ?>
 
-<!-- COMMUNITY DAY ATTENDANCE HIGHLIGHTS -->
+<!-- COMMUNITY DAY PARTICIPANTS + CLOSED REGISTRATION -->
 <section id="community-day-attendance" class="relative isolate overflow-hidden border-y border-cyan-300/10 bg-[#080d20] px-4 py-14 sm:px-6 lg:px-10">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_20%,rgba(34,211,238,0.14),transparent_38%),radial-gradient(ellipse_at_85%_75%,rgba(139,92,246,0.18),transparent_42%)]"></div>
-    <div class="pointer-events-none absolute -left-20 top-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl"></div>
-
-    <div class="relative z-10 mx-auto max-w-5xl">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_20%,rgba(34,211,238,0.13),transparent_38%),radial-gradient(ellipse_at_85%_75%,rgba(139,92,246,0.17),transparent_42%)]"></div>
+    <div class="relative z-10 mx-auto max-w-6xl">
         <div class="mx-auto mb-8 max-w-2xl text-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.08] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-200">
-                <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
                 AWS Student Community Day · Multan 2026
             </span>
             <h2 class="mt-4 font-space text-2xl font-black tracking-tight text-white sm:text-4xl">A Community That Showed Up!</h2>
-            <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-300">Big numbers. Brilliant people. One unforgettable community.</p>
+            <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-300">Celebrating our community and everyone who made this day special.</p>
         </div>
 
-        <div class="mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#17213c]/95 via-[#111a32]/95 to-[#17132f]/95 p-5 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl sm:p-8">
-            <div class="grid grid-cols-2 gap-3 sm:gap-5">
-                <div class="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] px-3 py-5 text-center sm:rounded-3xl sm:py-6">
-                    <div class="pointer-events-none absolute -right-5 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl"></div>
-                    <div class="relative mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200 sm:h-12 sm:w-12">
-                        <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m16-13a4 4 0 010 8m4 5v-2a4 4 0 00-3-3.87M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        <div class="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+            <!-- Left: attendance figures and participant names -->
+            <div class="overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#17213c]/95 via-[#111a32]/95 to-[#17132f]/95 p-5 shadow-2xl shadow-cyan-950/25 backdrop-blur-xl sm:p-7">
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] px-3 py-5 text-center">
+                        <p class="font-space text-3xl font-black tabular-nums text-white sm:text-4xl">655</p>
+                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-cyan-100/80 sm:text-xs">Total Registrations</p>
                     </div>
-                    <p class="relative font-space text-3xl font-black tabular-nums text-white sm:text-5xl">655</p>
-                    <p class="relative mt-2 text-[9px] font-black uppercase tracking-[0.15em] text-cyan-100/80 sm:text-xs sm:tracking-[0.18em]">Total Registrations</p>
-                </div>
-                <div class="relative overflow-hidden rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-3 py-5 text-center sm:rounded-3xl sm:py-6">
-                    <div class="pointer-events-none absolute -right-5 -top-8 h-24 w-24 rounded-full bg-amber-300/10 blur-2xl"></div>
-                    <div class="relative mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-200/20 bg-amber-300/10 text-amber-200 sm:h-12 sm:w-12">
-                        <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+                    <div class="rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] px-3 py-5 text-center">
+                        <p class="font-space text-3xl font-black tabular-nums text-white sm:text-4xl">557</p>
+                        <p class="mt-2 text-[9px] font-black uppercase tracking-[0.12em] text-amber-100/80 sm:text-xs">Checked In</p>
                     </div>
-                    <p class="relative font-space text-3xl font-black tabular-nums text-white sm:text-5xl">557</p>
-                    <p class="relative mt-2 text-[9px] font-black uppercase tracking-[0.15em] text-amber-100/80 sm:text-xs sm:tracking-[0.18em]">Attendees Checked In</p>
                 </div>
-            </div>
 
-            <div class="mt-7 border-t border-white/10 pt-6 sm:mt-8 sm:pt-7">
-                <div class="text-center">
+                <div class="mt-7 text-center">
                     <p class="text-[10px] font-black uppercase tracking-[0.2em] text-violet-200">The people behind the numbers</p>
-                    <h3 class="mt-2 font-space text-xl font-black text-white sm:text-2xl">Our Community Day Participants</h3>
-                    <p class="mt-1 text-xs text-slate-400 sm:text-sm">A few of the amazing people who made it special.</p>
+                    <h3 class="mt-2 font-space text-xl font-black text-white sm:text-2xl">Community Day Participants</h3>
+                    <p class="mt-1 text-xs text-slate-400 sm:text-sm">Meet some of the people who joined our gathering.</p>
                 </div>
 
                 <?php if (!empty($communityDayParticipants)): ?>
                     <ul id="community-day-participant-list" class="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
                         <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
-                            <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-gradient-to-r from-violet-400/15 via-indigo-400/10 to-cyan-300/10 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/10 ring-1 ring-white/[0.04] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/40 hover:shadow-cyan-950/30 sm:px-5 sm:py-3 sm:text-sm">
+                            <li class="community-day-participant<?= $participantIndex >= 4 ? ' hidden community-day-extra' : '' ?> inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-gradient-to-r from-violet-400/15 via-indigo-400/10 to-cyan-300/10 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/10 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/40 sm:px-5 sm:py-3 sm:text-sm">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-200/20 bg-cyan-300/10 text-[11px] font-black text-cyan-100" aria-hidden="true">✦</span>
                                 <span class="break-words"><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
                             </li>
                         <?php endforeach; ?>
                     </ul>
-
                     <?php if (count($communityDayParticipants) > 4): ?>
                         <div class="mt-6 text-center">
-                            <button
-                                type="button"
-                                id="community-day-show-more"
-                                aria-expanded="false"
-                                class="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-violet-950/40 transition hover:-translate-y-0.5 hover:from-violet-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-[#111a32]"
-                            >Show More <span aria-hidden="true">↓</span></button>
+                            <button type="button" id="community-day-show-more" aria-expanded="false" class="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-white shadow-lg transition hover:-translate-y-0.5 hover:from-violet-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-cyan-200">Show More <span aria-hidden="true">↓</span></button>
                         </div>
                     <?php endif; ?>
                 <?php else: ?>
                     <p class="mt-5 text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
                 <?php endif; ?>
+            </div>
+
+            <!-- Right: closed Community Day registration form -->
+            <div class="relative overflow-hidden rounded-[2rem] border border-violet-300/20 bg-gradient-to-br from-[#21183b]/95 via-[#17152f]/95 to-[#10243a]/95 p-5 shadow-2xl shadow-violet-950/30 backdrop-blur-xl sm:p-7">
+                <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-violet-500/15 blur-3xl"></div>
+                <div class="relative">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-violet-200">Join the community</span>
+                        <span class="inline-flex items-center gap-2 rounded-full border border-rose-300/25 bg-rose-400/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-rose-200">
+                            <span class="h-1.5 w-1.5 rounded-full bg-rose-300"></span>
+                            Registration Closed
+                        </span>
+                    </div>
+                    <h3 class="mt-4 font-space text-2xl font-black text-white sm:text-3xl">Community Day Registration</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-300">Registration for AWS Student Community Day Multan 2026 has officially closed.</p>
+
+                    <form class="mt-7 space-y-5" aria-label="Closed Community Day registration form">
+                        <fieldset disabled class="space-y-5">
+                            <div>
+                                <label for="community-closed-name" class="mb-2 block text-xs font-bold text-slate-200">Full Name</label>
+                                <input id="community-closed-name" type="text" placeholder="Enter your full name" class="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-slate-400 placeholder:text-slate-500 opacity-70">
+                            </div>
+                            <div>
+                                <label for="community-closed-email" class="mb-2 block text-xs font-bold text-slate-200">Email Address</label>
+                                <input id="community-closed-email" type="email" placeholder="Enter your email address" class="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-slate-400 placeholder:text-slate-500 opacity-70">
+                            </div>
+                            <div>
+                                <label for="community-closed-ticket" class="mb-2 block text-xs font-bold text-slate-200">Meetup Ticket</label>
+                                <input id="community-closed-ticket" type="text" placeholder="Meetup ticket details" class="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-slate-400 placeholder:text-slate-500 opacity-70">
+                            </div>
+                            <button type="button" disabled class="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/10 px-5 py-3.5 text-xs font-black uppercase tracking-[0.16em] text-slate-400">Registration Closed</button>
+                        </fieldset>
+                    </form>
+
+                    <div class="mt-5 rounded-xl border border-rose-300/15 bg-rose-400/[0.07] p-4">
+                        <p class="text-sm font-bold text-rose-100">This form is closed.</p>
+                        <p class="mt-1 text-xs leading-5 text-rose-100/70">No new registrations or entries are being accepted.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
