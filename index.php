@@ -72,6 +72,17 @@ try {
 $communityDayCount = 600 + $dbSignups;
 $isRegistered = !empty($_SESSION['community_day_registered']);
 
+
+// Public Community Day participant names (verified records only).
+$communityDayParticipants = [];
+try {
+    $stmt = $db->prepare("SELECT `name` FROM `attendee_eligibility` WHERE `status` = 'verified' AND TRIM(`name`) <> '' ORDER BY `name` ASC");
+    $stmt->execute();
+    $communityDayParticipants = $stmt->fetchAll(PDO::FETCH_COLUMN);
+} catch (Exception $e) {
+    $communityDayParticipants = [];
+}
+
 require_once 'includes/header.php';
 
 // Find Star of the Month details
@@ -285,8 +296,59 @@ $stat_rows = [
                 <p class="mt-2 text-xs font-black uppercase tracking-[0.18em] text-amber-200">Attendees Checked In</p>
             </div>
         </div>
+
+        <div class="mx-auto mt-7 max-w-4xl rounded-3xl border border-purple-400/20 bg-white/[0.04] p-5 sm:p-7 shadow-xl shadow-purple-950/20 backdrop-blur">
+            <div class="mb-5 text-center">
+                <h3 class="font-space text-xl font-black text-white sm:text-2xl">Our Community Day Participants</h3>
+                <p class="mt-1 text-sm text-slate-300">Celebrating the people who made this community gathering special.</p>
+            </div>
+
+            <?php if (!empty($communityDayParticipants)): ?>
+                <ul id="community-day-participant-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <?php foreach ($communityDayParticipants as $participantIndex => $participantName): ?>
+                        <li class="community-day-participant<?= $participantIndex >= 3 ? ' hidden community-day-extra' : '' ?> flex items-center gap-3 rounded-2xl border border-purple-300/15 bg-purple-500/[0.08] px-4 py-3 text-sm font-semibold text-white">
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-400/15 text-purple-200" aria-hidden="true">✓</span>
+                            <span><?= htmlspecialchars($participantName, ENT_QUOTES, 'UTF-8') ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <?php if (count($communityDayParticipants) > 3): ?>
+                    <div class="mt-5 text-center">
+                        <button
+                            type="button"
+                            id="community-day-show-more"
+                            aria-expanded="false"
+                            class="inline-flex items-center justify-center rounded-full border border-purple-300/30 bg-purple-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:ring-offset-2 focus:ring-offset-[#0c041c]"
+                        >Show More (<?= count($communityDayParticipants) - 3 ?>)</button>
+                    </div>
+                <?php endif; ?>
+            <?php else: ?>
+                <p class="text-center text-sm text-slate-400">Participant names are not available at the moment.</p>
+            <?php endif; ?>
+        </div>
     </div>
 </section>
+
+<script>
+(function () {
+    const list = document.getElementById('community-day-participant-list');
+    const button = document.getElementById('community-day-show-more');
+    if (!list || !button) return;
+
+    const extraParticipants = list.querySelectorAll('.community-day-extra');
+    let expanded = false;
+
+    button.addEventListener('click', function () {
+        expanded = !expanded;
+        extraParticipants.forEach(function (item) {
+            item.classList.toggle('hidden', !expanded);
+        });
+        button.textContent = expanded ? 'Show Less' : 'Show More (' + extraParticipants.length + ')';
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+})();
+</script>
 
 <!-- 1. HERO GREETING BLOCK -->
 <section class="relative px-4 sm:px-6 pt-12 pb-8 overflow-hidden">
