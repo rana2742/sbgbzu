@@ -320,7 +320,7 @@ $stat_rows = [
                             id="community-day-show-more"
                             aria-expanded="false"
                             class="inline-flex items-center justify-center rounded-full border border-purple-300/30 bg-purple-600 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:bg-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:ring-offset-2 focus:ring-offset-[#0c041c]"
-                        >Show More (<?= count($communityDayParticipants) - 4 ?>)</button>
+                        >Show More</button>
                     </div>
                 <?php endif; ?>
             <?php else: ?>
@@ -344,7 +344,7 @@ $stat_rows = [
         extraParticipants.forEach(function (item) {
             item.classList.toggle('hidden', !expanded);
         });
-        button.textContent = expanded ? 'Show Less' : 'Show More (' + extraParticipants.length + ')';
+        button.textContent = expanded ? 'Show Less' : 'Show More';
         button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     });
 })();
